@@ -34,9 +34,9 @@ Status: ⬜ offen · 🔄 in Arbeit · ✅ fertig
 - ✅ Sound: Ticken beim Drehen, Fanfare beim Ergebnis, Stummschalter
 - ✅ Export/Import mit Validierung und Unit-Tests
 
-### Phase 5 – Feinschliff & Veröffentlichung ⬜
-- ⬜ Mobile Ansicht, Tastaturbedienung, Screenreader-Ansage, `prefers-reduced-motion`
-- ⬜ Playwright-Test des kompletten Ablaufs
-- ⬜ README mit Anleitung und Link
+### Phase 5 – Feinschliff & Veröffentlichung 🔄
+- ✅ Mobile Ansicht, Tastaturbedienung, Screenreader-Ansage, `prefers-reduced-motion`
+- ✅ Playwright-Test des kompletten Ablaufs
+- ✅ README mit Anleitung und Link
 - ⬜ Pages aktivieren, nach `main` übernehmen, Live-Seite prüfen
 
