@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+
+@theme inline {
+  --font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+}
+
+:root {
+  color-scheme: light dark;
+  --page: #e9f1ea;
+  --surface: #ffffff;
+  --sunken: #f1f6f1;
+  --line: #c5d5ca;
+  --ink: #10302b;
+  --muted: #4d6660;
+  --accent: #f5c21b;
+  --accent-ink: #10302b;
+  --danger: #b3261e;
+  --rim: #10302b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b1b18;
+    --surface: #142b27;
+    --sunken: #0f2320;
+    --line: #2d4a44;
+    --ink: #eaf4ee;
+    --muted: #9db5ad;
+    --danger: #ff9d94;
+    --rim: #26443e;
+  }
+}
+
+@layer base {
+  body {
+    @apply min-h-dvh bg-page font-sans text-ink antialiased;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+  dialog {
+    margin: auto;
+    color: inherit;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 font-semibold transition-colors hover:bg-sunken disabled:opacity-45;
+}
+@utility btn-primary {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 font-bold text-accent-ink transition hover:brightness-105 active:translate-y-px disabled:opacity-45;
+}
+@utility btn-icon {
+  @apply inline-flex size-11 shrink-0 items-center justify-center rounded-xl transition-colors hover:bg-sunken disabled:opacity-30;
+}
+@utility field {
+  @apply min-h-11 w-full rounded-xl border border-line bg-sunken px-3 text-base text-ink placeholder:text-muted;
+}
+@utility panel {
+  @apply rounded-3xl bg-surface p-5 sm:p-6;
+}
