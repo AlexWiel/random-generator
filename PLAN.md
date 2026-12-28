@@ -13,13 +13,13 @@ Status: ⬜ offen · 🔄 in Arbeit · ✅ fertig
 - ✅ Sprachumschaltung DE/EN (Startwert aus Browsersprache)
 - ✅ `deploy.yml`: Tests und Build, danach Deployment bei Push auf `main`
 
-### Phase 2 – Möglichkeiten verwalten ⬜
-- ⬜ Dexie-Datenbank und Datenmodell
-- ⬜ Einträge anlegen, bearbeiten, löschen, sortieren (Hoch/Runter-Buttons)
-- ⬜ Farbauswahl mit automatisch vorgeschlagener Farbe
-- ⬜ Icon-Auswahl mit Suche, Emoji-Feld
-- ⬜ Bild-Upload per Klick und Drag & Drop mit Vorschau und Verkleinerung
-- ⬜ Leerer Zustand mit Beispiel-Einträgen auf Knopfdruck
+### Phase 2 – Möglichkeiten verwalten ✅
+- ✅ Dexie-Datenbank und Datenmodell
+- ✅ Einträge anlegen, bearbeiten, löschen, sortieren (Hoch/Runter-Buttons)
+- ✅ Farbauswahl mit automatisch vorgeschlagener Farbe
+- ✅ Icon-Auswahl mit Suche, Emoji-Feld
+- ✅ Bild-Upload per Klick und Drag & Drop mit Vorschau und Verkleinerung
+- ✅ Leerer Zustand mit Beispiel-Einträgen auf Knopfdruck
 
 ### Phase 3 – Generator & Glücksrad ⬜
 - ⬜ Zufallslogik und Winkelberechnung mit Unit-Tests
