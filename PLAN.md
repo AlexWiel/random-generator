@@ -21,18 +21,18 @@ Status: ⬜ offen · 🔄 in Arbeit · ✅ fertig
 - ✅ Bild-Upload per Klick und Drag & Drop mit Vorschau und Verkleinerung
 - ✅ Leerer Zustand mit Beispiel-Einträgen auf Knopfdruck
 
-### Phase 3 – Generator & Glücksrad ⬜
-- ⬜ Zufallslogik und Winkelberechnung mit Unit-Tests
-- ⬜ SVG-Rad mit Farben, Text, Icons, Bildern und lesbarem Kontrast
-- ⬜ Drehanimation mit realistischem Abbremsen und wackelndem Zeiger
-- ⬜ Ergebnis-Dialog mit Konfetti, „Nochmal“ und „Schließen“
-- ⬜ Sonderfälle: 0 Einträge (Link zur Unterseite), 1 Eintrag, Klick während der Drehung
+### Phase 3 – Generator & Glücksrad ✅
+- ✅ Zufallslogik und Winkelberechnung mit Unit-Tests
+- ✅ SVG-Rad mit Farben, Text, Icons, Bildern und lesbarem Kontrast
+- ✅ Drehanimation mit realistischem Abbremsen und wackelndem Zeiger
+- ✅ Ergebnis-Dialog mit Konfetti, „Nochmal“ und „Schließen“
+- ✅ Sonderfälle: 0 Einträge (Link zur Unterseite), 1 Eintrag, Klick während der Drehung
 
-### Phase 4 – Zusatzfunktionen ⬜
-- ⬜ Ziehen ohne Zurücklegen, Restanzeige, Zurücksetzen
-- ⬜ Verlauf der letzten 50 Ergebnisse, löschbar
-- ⬜ Sound: Ticken beim Drehen, Fanfare beim Ergebnis, Stummschalter
-- ⬜ Export/Import mit Validierung und Unit-Tests
+### Phase 4 – Zusatzfunktionen ✅
+- ✅ Ziehen ohne Zurücklegen, Restanzeige, Zurücksetzen
+- ✅ Verlauf der letzten 50 Ergebnisse, löschbar
+- ✅ Sound: Ticken beim Drehen, Fanfare beim Ergebnis, Stummschalter
+- ✅ Export/Import mit Validierung und Unit-Tests
 
 ### Phase 5 – Feinschliff & Veröffentlichung ⬜
 - ⬜ Mobile Ansicht, Tastaturbedienung, Screenreader-Ansage, `prefers-reduced-motion`

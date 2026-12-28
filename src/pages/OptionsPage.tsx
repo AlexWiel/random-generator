@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { OptionForm } from '../components/OptionForm'
 import { OptionList } from '../components/OptionList'
+import { Transfer } from '../components/Transfer'
 import { useT } from '../i18n'
 import { palette, suggestColor } from '../lib/color'
 import { addOptions, db, listOptions, moveOption, storageErrorKey, type Option, type OptionDraft } from '../lib/db'
@@ -60,6 +61,7 @@ export function OptionsPage() {
     <>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-extrabold tracking-tight">{t.optionsTitle}</h1>
+        <Transfer options={options} store={store} onReplaced={() => resetForm()} />
       </div>
       {error && (
         <p role="alert" className="mb-4 rounded-2xl bg-surface p-4 font-medium text-danger">
