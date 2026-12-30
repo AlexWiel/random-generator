@@ -77,7 +77,7 @@ export function GeneratorPage({ mode: { id: mode, Machine } }: { mode: Mode }) {
   const isSpinning = Boolean(frozen) && !result
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[1fr_21rem]">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
       <h1 className="sr-only">{t.appName}</h1>
       <div className="flex flex-col items-center gap-6 pt-5">
         {options.length === 0 ? (

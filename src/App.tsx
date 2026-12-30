@@ -8,7 +8,7 @@ import { GeneratorPage } from './pages/GeneratorPage'
 import { OptionsPage } from './pages/OptionsPage'
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
-  `inline-flex min-h-11 items-center rounded-xl px-3 font-semibold transition-colors sm:px-4 ${
+  `inline-flex min-h-11 items-center rounded-xl px-2 font-semibold transition-colors sm:px-4 ${
     isActive ? 'bg-ink text-page' : 'hover:bg-surface'
   }`
 
@@ -23,7 +23,7 @@ export function App() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-4 pb-10 sm:px-6">
-      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-4">
+      <header className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 py-4 sm:gap-x-4">
         <span className="hidden text-xl font-extrabold tracking-tight sm:block">{t.appName}</span>
         <nav aria-label={t.nav.label} className="flex gap-1">
           {modes.map(({ id, path }) => (

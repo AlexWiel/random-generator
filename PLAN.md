@@ -45,14 +45,14 @@ Status: ⬜ offen · 🔄 in Arbeit · ✅ fertig
 - ✅ Navigation und Route für den Banditen, letzte Art merken
 - ✅ Texte DE/EN anpassen, App umbenennen (auch README und Seitentitel)
 
-### Phase 7 – Einarmiger Bandit ⬜
-- ⬜ Streifenlogik mit Unit-Tests
-- ⬜ Automat mit drei Walzen, hell/dunkel, Handy und Desktop
-- ⬜ Dreh-Animation mit gestaffelten Stopps
-- ⬜ Hebel: ziehen, anklicken, Tastatur
-- ⬜ Sounds für Hebel und Walzenstopp
+### Phase 7 – Einarmiger Bandit ✅
+- ✅ Streifenlogik mit Unit-Tests
+- ✅ Automat mit drei Walzen, hell/dunkel, Handy und Desktop
+- ✅ Dreh-Animation mit gestaffelten Stopps
+- ✅ Hebel: ziehen, anklicken, Tastatur
+- ✅ Sounds für Hebel und Walzenstopp
 
-### Phase 8 – Prüfen & Veröffentlichen ⬜
-- ⬜ Browser-Tests für den Banditen, bestehende Tests anpassen
-- ⬜ README ergänzen
+### Phase 8 – Prüfen & Veröffentlichen 🔄
+- ✅ Browser-Tests für den Banditen, bestehende Tests anpassen
+- ✅ README ergänzen
 - ⬜ Pull Request, Merge, Live-Seite prüfen

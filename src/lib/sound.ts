@@ -35,6 +35,16 @@ export function playTick() {
   tone(1100, 0, 0.04, 0.12, 'triangle')
 }
 
+export function playLever() {
+  tone(180, 0, 0.12, 0.2, 'sawtooth')
+  tone(120, 0.1, 0.16, 0.2, 'sawtooth')
+}
+
+export function playReelStop() {
+  tone(150, 0, 0.14, 0.4, 'triangle')
+  tone(900, 0, 0.03, 0.12, 'square')
+}
+
 export function playFanfare() {
   ;[523.25, 659.25, 783.99, 1046.5].forEach((note, i) => tone(note, i * 0.11, i === 3 ? 0.7 : 0.22, 0.16, 'triangle'))
 }
