@@ -61,3 +61,8 @@ Status: ⬜ offen · 🔄 in Arbeit · ✅ fertig
 - ✅ Reihenfolge per Drag-and-drop (Maus und Touch), Pfeile bleiben
 - ✅ Klick auf den Namen öffnet das Bearbeiten
 - ⬜ Pull Request, Merge, Live-Seite prüfen
+
+### Phase 10 – Realistischer Bandit 🔄
+- ✅ Gewölbte Walzen mit 3D-Drehung, Gehäuse mit Messingrahmen, Glas, Leuchtschild und Anzeige
+- ✅ Plastischer Hebel
+- ⬜ Pull Request, Merge, Live-Seite prüfen

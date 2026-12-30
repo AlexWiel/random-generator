@@ -11,6 +11,8 @@ export const de = {
   spinning: 'Dreht sich …',
   wheelLabel: (n: number) => `Glücksrad mit ${n} ${n === 1 ? 'Möglichkeit' : 'Möglichkeiten'}`,
   slotsLabel: 'Einarmiger Bandit mit drei Walzen',
+  slotsSign: 'Glücksbandit',
+  goodLuck: 'Viel Glück!',
   pullLever: 'Hebel ziehen',
   result: 'Ergebnis',
   again: 'Nochmal',

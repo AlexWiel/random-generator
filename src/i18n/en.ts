@@ -15,6 +15,8 @@ export const en: Dictionary = {
   spinning: 'Spinning …',
   wheelLabel: (n) => `Wheel with ${n} ${n === 1 ? 'option' : 'options'}`,
   slotsLabel: 'Slot machine with three reels',
+  slotsSign: 'Lucky Bandit',
+  goodLuck: 'Good luck!',
   pullLever: 'Pull the lever',
   result: 'Result',
   again: 'Spin again',
