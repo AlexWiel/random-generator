@@ -1,15 +1,15 @@
 # Zufallsgenerator / Random Generator
 
-Ein Glücksrad mit eigenen Möglichkeiten, Farben, Icons, Emojis und Bildern. Läuft komplett im Browser als GitHub Page:
+Lost aus eigenen Möglichkeiten mit Farben, Icons, Emojis und Bildern aus: per Glücksrad oder einarmigem Banditen. Läuft komplett im Browser als GitHub Page:
 
 **https://alexwiel.github.io/random-generator/**
 
 ## Benutzung
 
 1. Unter **Möglichkeiten** Einträge anlegen: Name, Farbe und auf Wunsch ein Icon, Emoji oder Bild.
-2. Unter **Rad** auf **Generieren** klicken.
+2. Oben **Rad** oder **Bandit** wählen und auf **Generieren** klicken. Beim Banditen kannst du auch am Hebel ziehen.
 
-- **Ohne Zurücklegen:** Gezogene Einträge fallen aus dem Rad, bis du alle zurücklegst.
+- **Ohne Zurücklegen:** Gezogene Einträge kommen nicht noch einmal, bis du alle zurücklegst.
 - **Verlauf:** Die letzten 50 Ergebnisse bleiben gespeichert.
 - **Export/Import:** Sichert die Liste samt Bildern als JSON-Datei, zum Beispiel für ein anderes Gerät.
 - Sprache (Deutsch/Englisch) und Ton lassen sich oben rechts umschalten.
@@ -29,6 +29,8 @@ npm run build      # Produktions-Build nach dist/
 ```
 
 Technik: React, TypeScript, Vite, Tailwind CSS, Dexie (IndexedDB) und Motion. Der Stand der Entwicklung steht in [PLAN.md](PLAN.md).
+
+Eine weitere Art der Auslosung ist eine Komponente mit `MachineProps` (`src/components/machine.ts`), die in `src/modes.ts` eingetragen wird.
 
 ## Veröffentlichung
 
