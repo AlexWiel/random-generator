@@ -1,4 +1,4 @@
-import { animate, useReducedMotion, type AnimationPlaybackControls } from 'motion/react'
+import { animate, useReducedMotion, type AnimationPlaybackControls } from 'motion/react-sync'
 import { memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { useT } from '../i18n'
 import { readableOn } from '../lib/color'

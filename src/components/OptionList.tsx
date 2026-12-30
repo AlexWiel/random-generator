@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, GripVertical, Pencil, Trash2 } from 'lucide-react'
-import { MotionConfig, Reorder, useDragControls } from 'motion/react'
-import { useEffect, useReducer, useState } from 'react'
+// `motion/react` fetches drag and layout later; until then dragging would silently do nothing.
+import { MotionConfig, Reorder, useDragControls } from 'motion/react-sync'
+import { useEffect, useState } from 'react'
 import { useT } from '../i18n'
 import type { Option } from '../lib/db'
 import { VisualTile } from './Visual'
@@ -23,9 +24,6 @@ export function OptionList({ options, editingId, onReorder, ...actions }: Props)
   // Order while dragging, kept until the saved list arrives so that nothing jumps back.
   const [draggedIds, setDraggedIds] = useState<number[]>()
   useEffect(() => setDraggedIds(undefined), [options])
-  // Motion only knows the row positions after a re-render, so a first drag by touch would not
-  // reorder anything. Rendering when a row is grabbed measures them in time.
-  const [, measureRows] = useReducer((count: number) => count + 1, 0)
 
   const savedIds = options.map(({ id }) => id)
   const ids = draggedIds ?? savedIds
@@ -50,7 +48,6 @@ export function OptionList({ options, editingId, onReorder, ...actions }: Props)
                 editing={id === editingId}
                 first={index === 0}
                 last={index === ids.length - 1}
-                onGrab={measureRows}
                 onDragEnd={() => void save()}
                 {...actions}
               />
@@ -67,11 +64,10 @@ interface RowProps extends RowActions {
   editing: boolean
   first: boolean
   last: boolean
-  onGrab: () => void
   onDragEnd: () => void
 }
 
-function Row({ option, editing, first, last, showDrawn, onEdit, onRemove, onMove, onGrab, onDragEnd }: RowProps) {
+function Row({ option, editing, first, last, showDrawn, onEdit, onRemove, onMove, onDragEnd }: RowProps) {
   const t = useT()
   const controls = useDragControls()
   const { label } = option
@@ -94,10 +90,7 @@ function Row({ option, editing, first, last, showDrawn, onEdit, onRemove, onMove
         data-testid="drag-handle"
         title={t.dragHint}
         className="flex cursor-grab touch-none items-center gap-1 text-muted select-none active:cursor-grabbing"
-        onPointerDown={(event) => {
-          onGrab()
-          controls.start(event)
-        }}
+        onPointerDown={(event) => controls.start(event)}
       >
         <GripVertical size={18} />
         <VisualTile option={option} size={48} />

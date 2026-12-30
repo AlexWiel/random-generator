@@ -1,5 +1,5 @@
 import confetti from 'canvas-confetti'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react-sync'
 import { useEffect, useRef } from 'react'
 import { useT } from '../i18n'
 import type { Option } from '../lib/db'

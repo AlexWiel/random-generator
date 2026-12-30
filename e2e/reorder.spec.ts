@@ -41,6 +41,17 @@ for (const [name, viewport] of [
   })
 }
 
+test('reorders right after loading on a slow connection', async ({ page }) => {
+  // Only the entry script arrives quickly; anything the app fetches later is late.
+  await page.route(/assets\/(?!index-).*\.js/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 3000))
+    await route.continue().catch(() => {})
+  })
+  await importList(page, ['A', 'B', 'C', 'D'])
+  await dragRow(page, 0, 2)
+  await expect(rows(page)).toHaveText(['B', 'C', 'A', 'D'])
+})
+
 test('clicking the title edits the option', async ({ page }) => {
   await importList(page, ['Pizza', 'Tee'])
   await page.getByRole('button', { name: 'Tee', exact: true }).click()

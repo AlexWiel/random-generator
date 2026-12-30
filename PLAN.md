@@ -57,12 +57,16 @@ Status: ⬜ offen · 🔄 in Arbeit · ✅ fertig
 - ✅ README ergänzen
 - ✅ Pull Request, Merge, Live-Seite prüfen
 
-### Phase 9 – Liste bequemer bearbeiten 🔄
+### Phase 9 – Liste bequemer bearbeiten ✅
 - ✅ Reihenfolge per Drag-and-drop (Maus und Touch), Pfeile bleiben
 - ✅ Klick auf den Namen öffnet das Bearbeiten
-- ⬜ Pull Request, Merge, Live-Seite prüfen
+- ✅ Pull Request, Merge, Live-Seite prüfen
 
-### Phase 10 – Realistischer Bandit 🔄
+### Phase 10 – Realistischer Bandit ✅
 - ✅ Gewölbte Walzen mit 3D-Drehung, Gehäuse mit Messingrahmen, Glas, Leuchtschild und Anzeige
 - ✅ Plastischer Hebel
+- ✅ Pull Request, Merge, Live-Seite prüfen
+
+### Phase 11 – Drag-and-drop direkt nach dem Laden 🔄
+- ✅ Animationsbibliothek vollständig mitladen, Test für langsame Verbindungen
 - ⬜ Pull Request, Merge, Live-Seite prüfen
