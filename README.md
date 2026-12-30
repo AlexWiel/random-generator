@@ -1,4 +1,4 @@
-# Zufallsrad / Random Wheel
+# Zufallsgenerator / Random Generator
 
 Ein Glücksrad mit eigenen Möglichkeiten, Farben, Icons, Emojis und Bildern. Läuft komplett im Browser als GitHub Page:
 

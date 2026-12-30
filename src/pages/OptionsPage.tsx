@@ -8,12 +8,13 @@ import { useT } from '../i18n'
 import { palette, suggestColor } from '../lib/color'
 import { addOptions, db, listOptions, moveOption, storageErrorKey, type Option, type OptionDraft } from '../lib/db'
 import { useSettings } from '../lib/settings'
+import { modes } from '../modes'
 
 const exampleIcons = ['Pizza', 'Fish', 'Salad', 'Sandwich', 'Soup', 'IceCreamCone']
 
 export function OptionsPage() {
   const t = useT()
-  const { noReplacement } = useSettings()
+  const { noReplacement, mode } = useSettings()
   const options = useLiveQuery(listOptions)
   const [editing, setEditing] = useState<Option>()
   const [formKey, setFormKey] = useState(0)
@@ -83,8 +84,8 @@ export function OptionsPage() {
             <>
               <div className="mb-3 flex items-center justify-between">
                 <p className="font-semibold text-muted">{t.count(options.length)}</p>
-                <Link to="/" className="btn">
-                  {t.toWheel}
+                <Link to={modes.find(({ id }) => id === mode)?.path ?? '/'} className="btn">
+                  {t.toGenerator}
                 </Link>
               </div>
               <OptionList

@@ -86,7 +86,7 @@ test('creates options with icon, emoji and image that survive a reload', async (
 test('spins the wheel to the announced result', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 780 })
   await importList(page, ['A', 'B', 'C', 'D', 'E'])
-  await page.getByRole('link', { name: 'Zum Rad' }).click()
+  await page.getByRole('link', { name: 'Zum Generator' }).click()
   await page.getByRole('button', { name: 'Generieren' }).click()
   await expect(page.getByRole('button', { name: 'Dreht sich' })).toBeDisabled()
   const result = page.getByTestId('result')
@@ -105,7 +105,7 @@ test.describe('with reduced motion', () => {
 
   test('draws without replacement until empty and puts all back', async ({ page }) => {
     await importList(page, ['A', 'B', 'C', 'D'])
-    await page.getByRole('link', { name: 'Zum Rad' }).click()
+    await page.getByRole('link', { name: 'Zum Generator' }).click()
     await page.getByText('Ohne Zurücklegen').click()
     await page.getByRole('button', { name: 'Generieren' }).click()
 
