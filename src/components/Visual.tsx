@@ -23,7 +23,7 @@ export function VisualTile({ option, size }: { option: Pick<OptionDraft, 'color'
     >
       {Icon && <Icon size="56%" />}
       {visual.type === 'emoji' && visual.char}
-      {visual.type === 'image' && <img src={imageUrl(visual)} alt="" className="size-full object-cover" />}
+      {visual.type === 'image' && <img src={imageUrl(visual)} alt="" draggable={false} className="size-full object-cover" />}
     </span>
   )
 }

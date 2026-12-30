@@ -9,6 +9,7 @@ Lost aus eigenen Möglichkeiten mit Farben, Icons, Emojis und Bildern aus: per G
 1. Unter **Möglichkeiten** Einträge anlegen: Name, Farbe und auf Wunsch ein Icon, Emoji oder Bild.
 2. Oben **Rad** oder **Bandit** wählen und auf **Generieren** klicken. Beim Banditen kannst du auch am Hebel ziehen.
 
+- **Sortieren:** Zeilen am Griff oder Symbol links ziehen oder die Pfeile benutzen. Ein Klick auf den Namen öffnet das Bearbeiten.
 - **Ohne Zurücklegen:** Gezogene Einträge kommen nicht noch einmal, bis du alle zurücklegst.
 - **Verlauf:** Die letzten 50 Ergebnisse bleiben gespeichert.
 - **Export/Import:** Sichert die Liste samt Bildern als JSON-Datei, zum Beispiel für ein anderes Gerät.

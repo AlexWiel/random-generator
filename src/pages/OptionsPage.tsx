@@ -6,7 +6,7 @@ import { OptionList } from '../components/OptionList'
 import { Transfer } from '../components/Transfer'
 import { useT } from '../i18n'
 import { palette, suggestColor } from '../lib/color'
-import { addOptions, db, listOptions, moveOption, storageErrorKey, type Option, type OptionDraft } from '../lib/db'
+import { addOptions, db, listOptions, moveOption, reorderOptions, storageErrorKey, type Option, type OptionDraft } from '../lib/db'
 import { useSettings } from '../lib/settings'
 import { modes } from '../modes'
 
@@ -101,6 +101,7 @@ export function OptionsPage() {
                   void store(() => db.options.delete(option.id))
                 }}
                 onMove={(option, direction) => void store(() => moveOption(option.id, direction))}
+                onReorder={(ids) => store(() => reorderOptions(ids))}
               />
             </>
           ) : (

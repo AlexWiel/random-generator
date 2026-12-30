@@ -52,7 +52,17 @@ Status: ⬜ offen · 🔄 in Arbeit · ✅ fertig
 - ✅ Hebel: ziehen, anklicken, Tastatur
 - ✅ Sounds für Hebel und Walzenstopp
 
-### Phase 8 – Prüfen & Veröffentlichen 🔄
+### Phase 8 – Prüfen & Veröffentlichen ✅
 - ✅ Browser-Tests für den Banditen, bestehende Tests anpassen
 - ✅ README ergänzen
+- ✅ Pull Request, Merge, Live-Seite prüfen
+
+### Phase 9 – Liste bequemer bearbeiten 🔄
+- ✅ Reihenfolge per Drag-and-drop (Maus und Touch), Pfeile bleiben
+- ✅ Klick auf den Namen öffnet das Bearbeiten
+- ⬜ Pull Request, Merge, Live-Seite prüfen
+
+### Phase 10 – Realistischer Bandit 🔄
+- ✅ Gewölbte Walzen mit 3D-Drehung, Gehäuse mit Messingrahmen, Glas, Leuchtschild und Anzeige
+- ✅ Plastischer Hebel
 - ⬜ Pull Request, Merge, Live-Seite prüfen
