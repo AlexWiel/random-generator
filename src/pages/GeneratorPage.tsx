@@ -3,22 +3,23 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { HistoryList } from '../components/HistoryList'
 import { ResultDialog } from '../components/ResultDialog'
-import { Wheel, type WheelHandle } from '../components/Wheel'
+import type { MachineHandle } from '../components/machine'
 import { useT } from '../i18n'
 import { db, listHistory, listOptions, putAllBack, recordDraw, storageErrorKey, type Option } from '../lib/db'
 import { randomIndex } from '../lib/random'
 import { getSettings, updateSettings, useSettings } from '../lib/settings'
 import { playFanfare, unlockSound } from '../lib/sound'
+import type { Mode } from '../modes'
 
 const available = (options: Option[]) =>
   getSettings().noReplacement ? options.filter((option) => !option.drawn) : options
 
-export function GeneratorPage() {
+export function GeneratorPage({ mode: { id: mode, Machine } }: { mode: Mode }) {
   const t = useT()
   const { noReplacement } = useSettings()
   const options = useLiveQuery(listOptions)
   const history = useLiveQuery(listHistory)
-  const wheel = useRef<WheelHandle>(null)
+  const machine = useRef<MachineHandle>(null)
   const mounted = useRef(true)
   const spinning = useRef(false)
   // Options shown from the start of a spin until its result is closed, so the winner stays visible.
@@ -32,6 +33,8 @@ export function GeneratorPage() {
       mounted.current = false
     }
   }, [])
+
+  useEffect(() => updateSettings({ mode }), [mode])
 
   if (!options || !history) return null
 
@@ -53,7 +56,7 @@ export function GeneratorPage() {
     setFrozen(candidates)
     const index = randomIndex(candidates.length)
     const winner = candidates[index]!
-    await wheel.current?.spin(index, candidates.length)
+    await machine.current?.spin(candidates, index)
     spinning.current = false
     if (!mounted.current) return
     setResult(winner)
@@ -74,7 +77,7 @@ export function GeneratorPage() {
   const isSpinning = Boolean(frozen) && !result
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[1fr_21rem]">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
       <h1 className="sr-only">{t.appName}</h1>
       <div className="flex flex-col items-center gap-6 pt-5">
         {options.length === 0 ? (
@@ -92,7 +95,7 @@ export function GeneratorPage() {
         ) : (
           <>
             <div className="w-[min(100%,36rem,max(17rem,100dvh-13rem))]">
-              <Wheel ref={wheel} options={shown} />
+              <Machine ref={machine} options={shown} onPull={() => void generate()} disabled={isSpinning} />
             </div>
             <button
               type="button"

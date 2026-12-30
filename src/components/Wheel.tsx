@@ -1,5 +1,5 @@
 import { animate, useReducedMotion, type AnimationPlaybackControls } from 'motion/react'
-import { memo, useEffect, useImperativeHandle, useRef, type Ref } from 'react'
+import { memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { useT } from '../i18n'
 import { readableOn } from '../lib/color'
 import type { Option } from '../lib/db'
@@ -7,17 +7,13 @@ import { icons } from '../lib/icons'
 import { imageUrl } from '../lib/image'
 import { playTick } from '../lib/sound'
 import { segmentAtPointer, segmentPath, targetRotation } from '../lib/wheel'
+import type { MachineProps } from './machine'
 
 const RADIUS = 92
 const LABEL_LIMIT = 24
 const BULBS = 24
 
-export interface WheelHandle {
-  /** Spins to segment `index` of `count` and resolves when the wheel has stopped. */
-  spin: (index: number, count: number) => Promise<void>
-}
-
-export function Wheel({ options, ref }: { options: Option[]; ref: Ref<WheelHandle> }) {
+export function Wheel({ options, ref }: MachineProps) {
   const t = useT()
   const reducedMotion = useReducedMotion()
   const disc = useRef<HTMLDivElement>(null)
@@ -28,7 +24,7 @@ export function Wheel({ options, ref }: { options: Option[]; ref: Ref<WheelHandl
   useEffect(() => () => animation.current?.stop(), [])
 
   useImperativeHandle(ref, () => ({
-    spin(index, count) {
+    spin({ length: count }, index) {
       const from = rotation.current
       const to = targetRotation(from, index, count, reducedMotion ? 0 : 6, Math.random())
       let segment = segmentAtPointer(from, count)

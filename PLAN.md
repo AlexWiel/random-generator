@@ -34,9 +34,25 @@ Status: ⬜ offen · 🔄 in Arbeit · ✅ fertig
 - ✅ Sound: Ticken beim Drehen, Fanfare beim Ergebnis, Stummschalter
 - ✅ Export/Import mit Validierung und Unit-Tests
 
-### Phase 5 – Feinschliff & Veröffentlichung 🔄
+### Phase 5 – Feinschliff & Veröffentlichung ✅
 - ✅ Mobile Ansicht, Tastaturbedienung, Screenreader-Ansage, `prefers-reduced-motion`
 - ✅ Playwright-Test des kompletten Ablaufs
 - ✅ README mit Anleitung und Link
-- ⬜ Pages aktivieren, nach `main` übernehmen, Live-Seite prüfen
+- ✅ Pages aktivieren, nach `main` übernehmen, Live-Seite prüfen
 
+### Phase 6 – Mehrere Arten ermöglichen ✅
+- ✅ Gemeinsame Schnittstelle, `GeneratorPage` von `Wheel` lösen
+- ✅ Navigation und Route für den Banditen, letzte Art merken
+- ✅ Texte DE/EN anpassen, App umbenennen (auch README und Seitentitel)
+
+### Phase 7 – Einarmiger Bandit ✅
+- ✅ Streifenlogik mit Unit-Tests
+- ✅ Automat mit drei Walzen, hell/dunkel, Handy und Desktop
+- ✅ Dreh-Animation mit gestaffelten Stopps
+- ✅ Hebel: ziehen, anklicken, Tastatur
+- ✅ Sounds für Hebel und Walzenstopp
+
+### Phase 8 – Prüfen & Veröffentlichen 🔄
+- ✅ Browser-Tests für den Banditen, bestehende Tests anpassen
+- ✅ README ergänzen
+- ⬜ Pull Request, Merge, Live-Seite prüfen

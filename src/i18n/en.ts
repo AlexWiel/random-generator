@@ -3,8 +3,8 @@ import type { Dictionary } from './de'
 const entries = (n: number) => `${n} ${n === 1 ? 'entry' : 'entries'}`
 
 export const en: Dictionary = {
-  appName: 'Random Wheel',
-  nav: { wheel: 'Wheel', options: 'Options', label: 'Main navigation' },
+  appName: 'Random Generator',
+  nav: { wheel: 'Wheel', slots: 'Slots', options: 'Options', label: 'Main navigation' },
   switchLanguage: 'Auf Deutsch umschalten',
   soundOn: 'Turn sound on',
   soundOff: 'Turn sound off',
@@ -14,15 +14,17 @@ export const en: Dictionary = {
   generate: 'Generate',
   spinning: 'Spinning …',
   wheelLabel: (n) => `Wheel with ${n} ${n === 1 ? 'option' : 'options'}`,
+  slotsLabel: 'Slot machine with three reels',
+  pullLever: 'Pull the lever',
   result: 'Result',
   again: 'Spin again',
   emptyTitle: 'No options yet',
-  emptyText: 'Decide what the wheel should choose from.',
+  emptyText: 'Decide what to draw from.',
   emptyAction: 'Enter options',
   allDrawnTitle: 'Everything drawn',
   allDrawnText: 'Put all options back to start over.',
   noReplacement: 'Remove after drawing',
-  noReplacementHint: 'Drawn options leave the wheel.',
+  noReplacementHint: 'Nothing is drawn twice.',
   remaining: (left, total) => `${left} of ${total} left`,
   putBack: 'Put all back',
   history: 'History',
@@ -59,7 +61,7 @@ export const en: Dictionary = {
   listEmpty: 'Your options will be listed here once you add the first one.',
   addExamples: 'Load examples',
   examples: ['Pizza', 'Sushi', 'Salad', 'Burger', 'Soup', 'Ice cream'],
-  toWheel: 'Go to wheel',
+  toGenerator: 'Go to generator',
 
   exportList: 'Export',
   importList: 'Import',
@@ -72,7 +74,7 @@ export const en: Dictionary = {
   errors: {
     imageType: 'This format is not supported. Use a JPG, PNG, WebP or GIF.',
     imageBroken: 'This image cannot be read. Try another file.',
-    importInvalid: 'This file is not a valid Random Wheel export.',
+    importInvalid: 'This file is not a valid Random Generator export.',
     quota: 'Browser storage is full. Delete options with images and try again.',
     storage: 'Saving failed. Some browsers block storage in private mode.',
   },

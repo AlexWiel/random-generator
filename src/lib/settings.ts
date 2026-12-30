@@ -1,9 +1,13 @@
 import { useSyncExternalStore } from 'react'
 
+export type ModeId = 'wheel' | 'slots'
+
 export interface Settings {
   lang: 'de' | 'en'
   sound: boolean
   noReplacement: boolean
+  /** The way of drawing that was used last. */
+  mode: ModeId
 }
 
 const KEY = 'random-generator:settings'
@@ -13,6 +17,7 @@ function load(): Settings {
     lang: navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en',
     sound: true,
     noReplacement: false,
+    mode: 'wheel',
   }
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>
@@ -20,6 +25,7 @@ function load(): Settings {
       lang: saved.lang === 'de' || saved.lang === 'en' ? saved.lang : defaults.lang,
       sound: typeof saved.sound === 'boolean' ? saved.sound : defaults.sound,
       noReplacement: typeof saved.noReplacement === 'boolean' ? saved.noReplacement : defaults.noReplacement,
+      mode: saved.mode === 'wheel' || saved.mode === 'slots' ? saved.mode : defaults.mode,
     }
   } catch {
     return defaults

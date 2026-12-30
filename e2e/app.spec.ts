@@ -1,31 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
+import { importFile, importList } from './helpers'
 
 const png = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
   'base64',
 )
-
-const importFile = (labels: string[]) => ({
-  name: 'list.json',
-  mimeType: 'application/json',
-  buffer: Buffer.from(
-    JSON.stringify({
-      app: 'random-generator',
-      version: 1,
-      options: labels.map((label, i) => ({
-        label,
-        color: ['#f2542d', '#f5c21b', '#2a9d8f', '#3a6ea5'][i % 4],
-        visual: { type: 'none' },
-      })),
-    }),
-  ),
-})
-
-async function importList(page: Page, labels: string[]) {
-  await page.goto('./#/options')
-  await page.getByTestId('import-file').setInputFiles(importFile(labels))
-  await expect(page.getByRole('listitem')).toHaveCount(labels.length)
-}
 
 /** Label of the segment under the pointer, read from the rendered rotation. */
 const labelAtPointer = (page: Page) =>
@@ -86,7 +65,7 @@ test('creates options with icon, emoji and image that survive a reload', async (
 test('spins the wheel to the announced result', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 780 })
   await importList(page, ['A', 'B', 'C', 'D', 'E'])
-  await page.getByRole('link', { name: 'Zum Rad' }).click()
+  await page.getByRole('link', { name: 'Zum Generator' }).click()
   await page.getByRole('button', { name: 'Generieren' }).click()
   await expect(page.getByRole('button', { name: 'Dreht sich' })).toBeDisabled()
   const result = page.getByTestId('result')
@@ -105,7 +84,7 @@ test.describe('with reduced motion', () => {
 
   test('draws without replacement until empty and puts all back', async ({ page }) => {
     await importList(page, ['A', 'B', 'C', 'D'])
-    await page.getByRole('link', { name: 'Zum Rad' }).click()
+    await page.getByRole('link', { name: 'Zum Generator' }).click()
     await page.getByText('Ohne Zurücklegen').click()
     await page.getByRole('button', { name: 'Generieren' }).click()
 
