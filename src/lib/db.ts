@@ -59,6 +59,13 @@ export async function moveOption(id: number, direction: -1 | 1) {
   })
 }
 
+/** Saves the order of the given option ids, first to last. */
+export async function reorderOptions(ids: number[]) {
+  await db.transaction('rw', db.options, async () => {
+    await Promise.all(ids.map((id, order) => db.options.update(id, { order })))
+  })
+}
+
 export async function recordDraw({ id, label, color, visual }: Option, markDrawn: boolean) {
   await db.transaction('rw', db.options, db.history, async () => {
     await db.history.add({ label, color, visual, timestamp: Date.now() })

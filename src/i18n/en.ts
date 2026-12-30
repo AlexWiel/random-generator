@@ -55,6 +55,7 @@ export const en: Dictionary = {
   save: 'Save',
   edit: (name) => `Edit ${name}`,
   remove: (name) => `Delete ${name}`,
+  dragHint: 'Drag to reorder',
   moveUp: (name) => `Move ${name} up`,
   moveDown: (name) => `Move ${name} down`,
   drawn: 'drawn',

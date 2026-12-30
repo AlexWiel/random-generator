@@ -51,6 +51,7 @@ export const de = {
   save: 'Speichern',
   edit: (name: string) => `${name} bearbeiten`,
   remove: (name: string) => `${name} löschen`,
+  dragHint: 'Zum Verschieben ziehen',
   moveUp: (name: string) => `${name} nach oben`,
   moveDown: (name: string) => `${name} nach unten`,
   drawn: 'gezogen',
